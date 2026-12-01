@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-01
+
 Migrations `0010` and `0011` run on start-up (new condition type; new action option, on for existing actions).
 
 ### Added
@@ -154,7 +156,8 @@ The first release of disclaimrNG ports the original [disclaimr](https://github.c
 - Mails without a `Content-Transfer-Encoding` header get a valid `7bit` instead of an invented value.
 - Uploaded images were not served in production.
 
-[Unreleased]: https://github.com/Compose-IT-Systemhaus/disclaimrNG/compare/v0.3.5...HEAD
+[Unreleased]: https://github.com/Compose-IT-Systemhaus/disclaimrNG/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/Compose-IT-Systemhaus/disclaimrNG/compare/v0.3.5...v0.4.0
 [0.3.5]: https://github.com/Compose-IT-Systemhaus/disclaimrNG/compare/v0.3.4...v0.3.5
 [0.3.4]: https://github.com/Compose-IT-Systemhaus/disclaimrNG/compare/v0.3.3...v0.3.4
 [0.3.3]: https://github.com/Compose-IT-Systemhaus/disclaimrNG/compare/v0.3.2...v0.3.3

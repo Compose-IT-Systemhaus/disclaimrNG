@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-__version__ = "v0.3.5"
+__version__ = "v0.4.0"
 
 import argparse
 import logging

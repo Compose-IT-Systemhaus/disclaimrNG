@@ -144,7 +144,8 @@ def test_sync_user_does_not_need_the_mappings(db):
 def test_complete_login_signs_the_user_in(mappings):
     request = _request()
     login = _login(groups=["sig-editors"])
-    response = AccountMiddleware(lambda r: complete_social_login(r, login))(request)
+    login.provider = login.account.get_provider(request)  # allauth >= 65.23 calls it after login
+    response =AccountMiddleware(lambda r: complete_social_login(r, login))(request)
 
     assert response.status_code == 302
     assert request.user.is_authenticated and request.user.username == "alice"

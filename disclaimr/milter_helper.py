@@ -1052,6 +1052,15 @@ class MilterHelper:
         ``None`` means the action was skipped for this (part of the) mail,
         which is then left untouched.
         """
+        # Body-editing actions must not descend into attached files or messages.
+        # A filename also identifies inline attachments used by some mail clients.
+        if action.action in (constants.ACTION_ACTION_ADD, constants.ACTION_ACTION_REPLACETAG) and (
+            mail.get_content_disposition() == "attachment"
+            or mail.get_filename()
+            or mail.get_content_maintype() == "message"
+        ):
+            return None
+
         if mail.is_multipart():
             new_payloads = []
             for payload in mail.get_payload():

@@ -1269,6 +1269,11 @@ class MilterHelper:
         # we keep the payload as ``str`` so it gets written out
         # unmolested. quoted-printable / base64 still need bytes because
         # the encoders mutate the payload in place.
+        # A signature can introduce non-ASCII bytes into a previously 7bit body.
+        # Encode those bytes rather than emitting them under a 7bit header.
+        if encoding == "7bit" and any(b > 127 for b in new_text.encode(charset, "replace")):
+            encoding = "quoted-printable"
+
         if encoding == "quoted-printable":
             mail.set_payload(new_text.encode(charset, "replace"))
             email.encoders.encode_quopri(mail)
